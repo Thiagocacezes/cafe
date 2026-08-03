@@ -1,6 +1,101 @@
 document.addEventListener('DOMContentLoaded', () => {
  
     /* ---------------------------------------------------------------------
+       0. loader — a loja a abrir ao vivo (só na primeira visita da sessão)
+    --------------------------------------------------------------------- */
+    (function runSiteLoader() {
+        const loader = document.querySelector('#siteLoader');
+        if (!loader) return;
+ 
+        const SEEN_KEY = 'cafena-abriu';
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+        // já viu a abertura nesta sessão, ou o browser pede menos animação: entra direto
+        if (sessionStorage.getItem(SEEN_KEY) || reduceMotion) {
+            loader.classList.add('hidden');
+            return;
+        }
+ 
+        const pctEl = document.querySelector('#loaderPct');
+        const barEl = document.querySelector('#loaderBar');
+        const logEl = document.querySelector('#loaderLog');
+        const skipBtn = document.querySelector('#loaderSkip');
+ 
+        const steps = [
+            'a acender a torradora…',
+            'a moer o css…',
+            'a alinhar as vigas do layout…',
+            'a testar a máquina de expresso…',
+            'a pendurar o letreiro…',
+            'a destrancar a porta…',
+        ];
+ 
+        document.documentElement.classList.add('locked');
+ 
+        let stepIndex = 0;
+        let timerId = null;
+        let closed = false;
+ 
+        function setProgress(pct) {
+            pctEl.textContent = String(Math.round(pct)).padStart(2, '0');
+            barEl.style.width = `${pct}%`;
+        }
+ 
+        function addLine(text, isFinal) {
+            // a linha anterior fica marcada como concluída
+            const prev = logEl.querySelector('.line.show:last-child');
+            prev?.classList.add('done');
+ 
+            const line = document.createElement('p');
+            line.className = 'line';
+            line.textContent = text;
+            logEl.appendChild(line);
+            // pequeno atraso para a transição CSS disparar
+            requestAnimationFrame(() => line.classList.add('show'));
+ 
+            if (isFinal) line.classList.add('done');
+        }
+ 
+        function closeLoader() {
+            if (closed) return;
+            closed = true;
+            clearTimeout(timerId);
+            loader.classList.add('closing');
+            loader.addEventListener('transitionend', () => {
+                loader.classList.add('hidden');
+                document.documentElement.classList.remove('locked');
+            }, { once: true });
+            sessionStorage.setItem(SEEN_KEY, '1');
+        }
+ 
+        function nextStep() {
+            stepIndex += 1;
+            const pct = (stepIndex / steps.length) * 100;
+            setProgress(pct);
+ 
+            if (stepIndex <= steps.length) {
+                addLine(steps[stepIndex - 1], stepIndex === steps.length);
+            }
+ 
+            if (stepIndex >= steps.length) {
+                timerId = setTimeout(closeLoader, 1400);
+                return;
+            }
+            timerId = setTimeout(nextStep, 950);
+        }
+ 
+        setProgress(0);
+        timerId = setTimeout(nextStep, 600);
+ 
+        skipBtn?.addEventListener('click', () => {
+            clearTimeout(timerId);
+            setProgress(100);
+            closeLoader();
+        });
+    })();
+ 
+ 
+    /* ---------------------------------------------------------------------
        1. menu mobile
     --------------------------------------------------------------------- */
     const navbar = document.querySelector('.navbar');

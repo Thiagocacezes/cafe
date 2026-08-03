@@ -18,6 +18,20 @@
 </head>
 <body>
 
+<!-- loader: a loja a abrir ao vivo, estilo estore a subir -->
+<div class="site-loader" id="siteLoader">
+    <p class="loader-eyebrow">cafena &middot; montijo</p>
+
+    <div class="loader-pct-wrap">
+        <span class="loader-pct" id="loaderPct">00</span><span class="loader-pct-sign">%</span>
+    </div>
+    <div class="loader-bar"><span id="loaderBar"></span></div>
+
+    <div class="loader-log" id="loaderLog"></div>
+
+    <button class="loader-skip" id="loaderSkip">saltar a abertura <i class="fas fa-chevron-right"></i></button>
+</div>
+
 <!-- gauge: leitura de progresso da página, estilo dial de torra -->
 <div class="roast-gauge" aria-hidden="true">
     <svg viewBox="0 0 64 64" width="56" height="56">
@@ -29,18 +43,20 @@
 
 <!-- header section starts  -->
 <header class="header" id="siteHeader">
-    <a href="#home" class="logo">Cafena</a>
+    <div class="header-inner">
+        <a href="#home" class="logo">Cafena</a>
 
-    <nav class="navbar" id="navbar">
-        <a href="#home" class="active"><span>00</span>home</a>
-        <a href="#about"><span>01</span>sobre</a>
-        <a href="#menu"><span>02</span>menu</a>
-        <a href="#review"><span>03</span>review</a>
-        <a href="#contact"><span>04</span>contatos</a>
-        <a href="#blogs"><span>05</span>blogs</a>
-    </nav>
+        <nav class="navbar" id="navbar">
+            <a href="#home" class="active"><span>00</span>home</a>
+            <a href="#about"><span>01</span>sobre</a>
+            <a href="#menu"><span>02</span>menu</a>
+            <a href="#review"><span>03</span>review</a>
+            <a href="#contact"><span>04</span>contatos</a>
+            <a href="#blogs"><span>05</span>blogs</a>
+        </nav>
 
-    <button class="fas fa-bars" id="menu-btn" aria-label="abrir menu de navegação"></button>
+        <button class="fas fa-bars" id="menu-btn" aria-label="abrir menu de navegação"></button>
+    </div>
 </header>
 <!-- header section ends -->
 
